@@ -1,6 +1,6 @@
 # Configuration and Deployment
 
-The information at this page is also shown on our [README.md](./README.md) file. This is the exact same information and we will try to keep it synchronized at any moment. If any differences would exist, besides this information, the README.md version should be considered correct.
+The information at this page is also shown on our [README.md](../blob/master/README.md) file. This is the exact same information and we will try to keep it synchronized at any moment. If any differences would exist, besides this information, the README.md version should be considered correct.
 
 ## Recap: project structure
 
