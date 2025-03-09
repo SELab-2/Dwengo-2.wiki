@@ -25,7 +25,7 @@ make sure you have [Docker](https://docs.docker.com/) and [Docker Compose](https
 The [Dockerfile](./Dockerfile) under the project's root configures 3 containers,
 one for each module.
 
-### Build the application containers
+### Build and run the application containers
 
 ```
 docker compose up --build
@@ -58,3 +58,4 @@ then selecting ``Attach to running container``.
 - It is important to **pay attention to what ports you bind the containers**.
 The [compose.yaml](./compose.yaml) file uses a **static binding to the default ports**,
 so it is important to note that you can **only start one instance of each service** in this way **at the same time**.
+Deployment for production is split and assigned to different ports.
