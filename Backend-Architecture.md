@@ -91,4 +91,106 @@ As shown, each controller defines a set of ``RouteHandlers`, which map **service
 
 ### Core Layer
 
+The **core layer** is provides the highest-level abstraction of all business logic.
+It ensures that the domain rules are independent of frameworks and external systems.
+
+### Entities
+
+Entities in the `entities/` folder represent the core business models,
+encapsulating properties and domain logic.
+Each entity includes validation rules and domain-specific behaviour.
+
+Example `User.ts`
+```ts
+/**
+ * This class defines a simple set of business logic rules and properties for users
+ */
+class User {
+    constructor(
+        protected readonly _id: string,
+        protected _name: string,
+        protected _email: string,
+        private _passwordHash: string
+    ) {
+        if (!this.isValidEmail(email)) {
+            throw new Error('Invalid email format.');
+        }
+    }
+
+    // getters
+
+    public get id = () => this._id;
+    public get name = () => this._name;
+    public get email = () => this._email;
+
+    // setters
+
+    /**
+     * Update the name fo
+     */
+    public set name(name: string) {
+        if (name.length < 2) {
+            throw new Error('Name must be at least 2 characters long.');
+        }
+
+        this._name = name;
+    }
+
+    // helper methods
+
+    /**
+     * Verifies the format of an email
+     */
+    private isValidEmail(email: string): boolean {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+}
+```
+
+### Services
+
+The `services/` folder contains **use case logic**.
+These services interact with entities and repositories,
+making sure that the business logic is executed correctly.
+
+Example `CreateUserService.ts`
+```ts
+class CreateUserService implements Service<UserRepository> {
+    constructor(
+        private readonly userRepository: UserRepository
+    ) {}
+
+    public async execute(parameters: ServiceParameters) {
+        const name = parameters.name;
+        const email = parameters.email;
+        const password = parameters.password;
+
+        const user = new User(uuidv4(), name, email, hashPassword(password));
+        await this.userRepository.save(user);
+        return user;
+    }
+}
+```
+
+### Repositories
+
+Repositories in `repositories` define **interfaces** for data persistence,
+but they do not contain implementation details.
+This allows the infrastructure layer to implement different storage backends without modifying the core logic.
+
+Example `UserRepository.ts`
+```ts
+/**
+ * Interface for defining repository operations on User entities
+ */
+interface UserRepository {
+    save(user: User): Promise<void>;
+    findById(userId: string): Promise<User>;
+}
+```
+
 ### Infrastructure
+
+The **infrastructure layer** is responsible for handling interactions with the database and external dependencies.
+It defines **data models** in the `data_models/` layer, which specify how entities are saved in our project's database and how they are related to each other.
+The **repositories** in its `repositories/` layer are responsible for the actual queries to our database.
