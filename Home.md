@@ -15,7 +15,7 @@ The following team members have contributed to this project:
 |--------------------------|---------------------------------------|
 | **Bram Comyn**           | Technical Lead & Front-end specialist |
 | **Thomas Dejaeghere**    | Project Lead & Front-end support      |
-| **Lennert De Rouck**     | Secretary                             |
+| **Lennert De Rouck**     | Secretary & Back-end support          |
 | **Brent Janssens**       | Database Specialist                   |
 | **Maarten Lambrecht**    | Systems Administrator                 |
 | **Briek Rombaut**        | Customer Relationships Officer        |
