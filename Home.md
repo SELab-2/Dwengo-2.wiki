@@ -1,7 +1,7 @@
 # Dwengo-2 Wiki
 
 Welcome to the **Dwengo-2** interactive learning application! 
-This wiki provides high-level documenttaon for our project,
+This wiki provides high-level documentation for our project,
 developed as a part of the course [Software Engineering Lab 2](https://informatica.ugent.be/bachelor/SEL2.html) (SEL2) at Ghent University.
 
 Below, you'll find an overview of our team, project milestones, and development status.
