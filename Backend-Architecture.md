@@ -14,7 +14,7 @@ The core concepts of CLEAN architecture - **entities, use cases, and frameworks/
 backend/src
 ├── application
 │   ├── controllers
-│   ├── routes
+│   └── routes
 ├── config
 ├── core
 │   ├── entities
