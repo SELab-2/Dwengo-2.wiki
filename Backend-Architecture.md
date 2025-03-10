@@ -15,7 +15,6 @@ backend/src
 ├── application
 │   ├── controllers
 │   └── routes
-├── config
 ├── core
 │   ├── entities
 │   ├── repositories
