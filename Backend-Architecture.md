@@ -21,6 +21,9 @@ backend/src
 │   └── services
 └── infrastructure
     ├── database
+    │   └── data
+    │       ├── data_models
+    │       └── data_sources
     └── repositories
 ```
 
@@ -94,7 +97,7 @@ As shown, each controller defines a set of ``RouteHandlers`, which map **service
 The **core layer** is provides the highest-level abstraction of all business logic.
 It ensures that the domain rules are independent of frameworks and external systems.
 
-### Entities
+#### Entities
 
 Entities in the `entities/` folder represent the core business models,
 encapsulating properties and domain logic.
@@ -147,7 +150,7 @@ class User {
 }
 ```
 
-### Services
+#### Services
 
 The `services/` folder contains **use case logic**.
 These services interact with entities and repositories,
@@ -172,7 +175,7 @@ class CreateUserService implements Service<UserRepository> {
 }
 ```
 
-### Repositories
+#### Repositories
 
 Repositories in `repositories` define **interfaces** for data persistence,
 but they do not contain implementation details.
@@ -191,6 +194,26 @@ interface UserRepository {
 
 ### Infrastructure
 
-The **infrastructure layer** is responsible for handling interactions with the database and external dependencies.
-It defines **data models** in the `data_models/` layer, which specify how entities are saved in our project's database and how they are related to each other.
-The **repositories** in its `repositories/` layer are responsible for the actual queries to our database.
+The **infrastructure layer** handles interactions with the database and external services.
+It **implements** the repository interfaces defined in the core layer and maps database records to domain entities.
+
+#### Data Models
+
+The `database/data_models` folder contains ORM models defining how entities are stored.
+We use TypeORM to map these models to the database.
+
+Example `UserDataModel`
+
+#### Data Sources
+
+The `database/data_sources` is important for the **repository implementations**,
+as it implements the actual **database-specific communication**.
+
+Example `UserDataSource`
+
+#### Repository implementations
+
+The `repositories/` folder contains the **database-agnostic** implementations of the repository interfaces from the **core layer**.
+The implementations can easily be tailored to your needs by using a different **data source**.
+
+Example `UserRepository`
