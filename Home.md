@@ -22,10 +22,10 @@ The following team members have contributed to this project:
 | **Robbe Van de Keere**   | Back-end Support                                  |
 | **Adrien van Lancker**   | Back-end & API Specialist                         |
 
-These roles have been assigned during our **Kick-Off even on February 14, 2025**.
+These roles have been assigned during our **Kick-Off event on February 14, 2025**.
 While they provided a general structure for responsibility,
 development has followed a more collaborative approach to maximize efficiency
-and ensure shared project-wide knowlegde.
+and ensure shared project-wide knowledge.
 
 ## Milestone & Status
 
