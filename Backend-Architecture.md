@@ -41,7 +41,7 @@ we provide abstract examples demonstrating how different components support one 
 
 The **application layer** is responsible for handling HTTP requests and routing.
 It uses Express' routing module to configure controllers for different endpoints and HTTP verbs.
-An overview of the API endpoints can be found [on the API-Documentation Wiki Page](./API-Documentation.md).
+An overview of the API endpoints can be found [on the API-Documentation Wiki Page](API-Documentation.md).
 
 A route and its controllers are defined by specifying functions that attach the given routes to an Express application:
 
