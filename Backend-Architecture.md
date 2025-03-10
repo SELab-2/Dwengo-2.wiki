@@ -8,7 +8,7 @@ CLEAN architecture promotes **framework independence, maintainability, and scala
 by organizing code into **layers** with distinct responsibilities.
 The deeper the layer, the more abstract and business-focused the code becomes.
 
-The core concepts of CLEAN architecture - **entities, use cases, and frameworks/drives** - are reflected in our backend structure:
+The core concepts of CLEAN architecture - **entities, service, and frameworks/drives** - are reflected in our backend structure:
 
 ```bash
 backend/src
@@ -27,7 +27,7 @@ backend/src
     └── repositories
 ```
 
-Our backend splits the code into three seperate layers:
+Our backend splits the code into three separate layers:
 
 - `application/` handles HTTP requests and routing via [Express](https://expressjs.com/).
 - `core/` contains business logic and domain-specific rules.
@@ -48,17 +48,20 @@ An overview of the API endpoints can be found [on the API-Documentation Wiki Pag
 A route and its controllers are defined by specifying functions that attach the given routes to an Express application:
 
 ```ts
-function routes(app: Express, controller: Controller) {
+/**
+ * Example routes configuration function to attach User routes in our architecture
+ */
+function userRoutes(app: Express, controller: Controller) {
     configureRoutes([
-        { app, method: HttpMethod.GET,  urlPattern: "/routes/:routeParam", controller },
-        { app, method: HttpMethod.POST, urlPattern: "/routes", controller },
+        { app, method: HttpMethod.GET,  urlPattern: "/users/:id", controller },
+        { app, method: HttpMethod.POST, urlPattern: "/users", controller },
         ...
     ], DEFAULT_METHOD_MAP);
 }
 ```
 
 Here, `configureRoutes` attaches each route configuration (`RouteConfig`s) to the Express application.
-The **controllers** then connect the appropriate **use cases** to each request.
+The **controllers** then connect the appropriate **services** to each request.
 The example below shows how routes are defined and bound to the specific **services** from the core layer.
 
 ```ts
@@ -66,18 +69,18 @@ The example below shows how routes are defined and bound to the specific **servi
  * Example controller for our app.
  * 
  * Supported endpoints:
- * - GET /apps/:id
- * - PATCH /apps/:id
- * - POST /apps
- * - DELETE /apps/:idParent/users/:id
+ * - GET /users/:id
+ * - PATCH /users/:id
+ * - DELETE /users/:id
+ * - POST /users
  */
-class AppController extends Controller {
+class UserController extends Controller {
     constructor(
         // specifies the services attached to a specific route
-        get: AppServices.GetApp,
-        update: AppServices.UpdateApp,
-        create: AppServices.CreateApp,
-        remove: AppServices.DeleteApp,
+        get: UserServices.GetUser,
+        update: UserServices.UpdateUser,
+        remove: UserServices.DeleteUser,
+        create: UserServices.CreateUser,
     ) {
         const handlers: RouteHandlers = {
             [HttpMethod.GET]: [ ... ],
@@ -91,10 +94,11 @@ class AppController extends Controller {
 ```
 
 As shown, each controller defines a set of ``RouteHandlers`, which map **services** to specific request types.
+It is important to note that the **controllers do not directly interact** with the database specific services.
 
 ### Core Layer
 
-The **core layer** is provides the highest-level abstraction of all business logic.
+The **core layer** provides the highest-level abstraction of all business logic.
 It ensures that the domain rules are independent of frameworks and external systems.
 
 #### Entities
@@ -102,6 +106,7 @@ It ensures that the domain rules are independent of frameworks and external syst
 Entities in the `entities/` folder represent the core business models,
 encapsulating properties and domain logic.
 Each entity includes validation rules and domain-specific behaviour.
+This is to **prevent issues and avoid unnecessarily large refactorings** when you decide to use another framework or external service.
 
 Example `User.ts`
 ```ts
@@ -128,9 +133,6 @@ class User {
 
     // setters
 
-    /**
-     * Update the name fo
-     */
     public set name(name: string) {
         if (name.length < 2) {
             throw new Error('Name must be at least 2 characters long.');
@@ -152,17 +154,24 @@ class User {
 
 #### Services
 
-The `services/` folder contains **use case logic**.
+The `services/` folder contains **services logic**.
 These services interact with entities and repositories,
 making sure that the business logic is executed correctly.
 
 Example `CreateUserService.ts`
 ```ts
+/**
+ * Example service class for showing how we could create Users in our architecture
+ */
 class CreateUserService implements Service<UserRepository> {
     constructor(
         private readonly userRepository: UserRepository
     ) {}
 
+    /**
+     * Execute this service's functionality given the parameters through an
+     * abstracted ServiceParameters object
+     */
     public async execute(parameters: ServiceParameters) {
         const name = parameters.name;
         const email = parameters.email;
@@ -179,7 +188,8 @@ class CreateUserService implements Service<UserRepository> {
 
 Repositories in `repositories` define **interfaces** for data persistence,
 but they do not contain implementation details.
-This allows the infrastructure layer to implement different storage backends without modifying the core logic.
+This allows the infrastructure layer to implement different storage backends without modifying the core logic,
+as well as support for multiple data sources to be used at the same time.
 
 Example `UserRepository.ts`
 ```ts
@@ -202,18 +212,100 @@ It **implements** the repository interfaces defined in the core layer and maps d
 The `database/data_models` folder contains ORM models defining how entities are stored.
 We use TypeORM to map these models to the database.
 
-Example `UserDataModel`
+Example `UserDataModel.ts`
+```ts
+/**
+ * A class for defining the User data model in our PostgreSQL database using TypeORM.
+ */
+class UserDataModel {
+    @PrimaryGeneratedColumn("uuid")
+    id!: string
+
+    @Column()
+    firstName!: string
+
+    @Column()
+    lastName!: string
+
+    @Column({ unique: true })
+    email!: string
+
+    @Column()
+    passwordHash!: string
+}
+```
+
+Specifically for the **TypeORM implementations** of our data models,
+we need to define an additional `static` method e.g.:
+
+```ts
+...
+    /**
+     * Create a new UserDataModel based on a User
+     */
+    public static createUser(user: User): UserDataModel {
+        const userDataModel: UserDataModel = new UserDataModel();
+        
+        if (user.id) userDataModel.id = user.id;
+        userDataModel.email = user.email;
+        ...
+
+        return userDataModel;
+    }
+...
+```
+
+Since **TypeScript does not support multiple constructors**,
+we opted for a static factory method to maintain readability
+and **enforce consistent object creation**.
 
 #### Data Sources
 
 The `database/data_sources` is important for the **repository implementations**,
 as it implements the actual **database-specific communication**.
 
-Example `UserDataSource`
+Example `UserDataSource.ts`
+```ts
+/**
+ * Example class for the use of data sources in our project.
+ * Provides an abstraction over TypeORM to simplify database interactions. 
+ */
+class UserDataSource {
+
+    /**
+     * Creates a new User in the database
+     */
+    public async createUser(user: User): Promise<User> {
+        ...
+    }
+
+    // other functions will be implemented according to the Repository interface
+    ...
+}
+```
 
 #### Repository implementations
 
 The `repositories/` folder contains the **database-agnostic** implementations of the repository interfaces from the **core layer**.
 The implementations can easily be tailored to your needs by using a different **data source**.
 
-Example `UserRepository`
+Example `UserRepository.ts`
+```ts
+import { UserRepository as CoreUserRepository } from "../../core/repositories/UserRepository";
+
+/**
+ * Example implementation of the UserRepository from our Core layer
+ */
+class UserRepository implements CoreUserRepository {  
+    constructor(
+        private dataSource: UserDataSource
+    ) {}
+      
+    /**
+     * Save a new user in the persistent infrastructure
+     */
+    public save(user: User): Promise<User> {
+        return await this.dataSource.createUser(user);
+    }
+}
+```
