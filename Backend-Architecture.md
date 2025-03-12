@@ -33,6 +33,20 @@ Our backend splits the code into three separate layers:
 - `core/` contains business logic and domain-specific rules.
 - `infrastructure/` manages database interactions and external dependencies.
 
+This means all functionality can be modelled like the flowchart below:
+
+```mermaid
+flowchart LR
+    E(User) --> |request| A
+    A(Route/API endpoint) --> |forwards| B(Controller);
+    B --> |forwards| C(Service);
+    C --> |forwards| D(Infrastructure Repository);
+    D --> |returns| C;
+    C --> |returns| B;
+    B --> |returns| A;
+    A --> |response| E;
+```
+
 ## Layer Breakdown
 
 This section provides a deeper dive into each layer's structure and responsibilities.
