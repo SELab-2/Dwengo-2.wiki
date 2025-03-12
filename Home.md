@@ -1,7 +1,7 @@
 # Dwengo-2 Wiki
 
 Welcome to the **Dwengo-2** interactive learning application! 
-This wiki provides high-level documenttaon for our project,
+This wiki provides high-level documentation for our project,
 developed as a part of the course [Software Engineering Lab 2](https://informatica.ugent.be/bachelor/SEL2.html) (SEL2) at Ghent University.
 
 Below, you'll find an overview of our team, project milestones, and development status.
@@ -22,10 +22,10 @@ The following team members have contributed to this project:
 | **Robbe Van de Keere**   | Back-end Support                                  |
 | **Adrien van Lancker**   | Back-end & API Specialist                         |
 
-These roles have been assigned during our **Kick-Off even on February 14, 2025**.
+These roles have been assigned during our **Kick-Off event on February 14, 2025**.
 While they provided a general structure for responsibility,
 development has followed a more collaborative approach to maximize efficiency
-and ensure shared project-wide knowlegde.
+and ensure shared project-wide knowledge.
 
 ## Milestone & Status
 

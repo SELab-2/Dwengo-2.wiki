@@ -3,7 +3,7 @@
 ## Prerequisites
 
 Before setting up the project,
-make sure you have to required tools installed.
+make sure you have the required tools installed.
 
 ### Recommended: Remote Development with Docker
 
