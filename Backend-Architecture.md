@@ -35,8 +35,10 @@ Our backend splits the code into three separate layers:
 
 This means all functionality can be modelled like the flowchart below:
 
+<div align="center">
+
 ```mermaid
-flowchart LR
+flowchart TD
     E(User) --> |request| A
     A(Route/API endpoint) --> |forwards| B(Controller);
     B --> |forwards| C(Service);
@@ -46,6 +48,8 @@ flowchart LR
     B --> |returns| A;
     A --> |response| E;
 ```
+
+</div>
 
 ## Layer Breakdown
 
