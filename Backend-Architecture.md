@@ -42,7 +42,7 @@ flowchart TD
     E(User) --> |request| A
     A(Route/API endpoint) --> |forwards| B(Controller);
     B --> |forwards| C(Service);
-    C --> |forwards| D(Infrastructure Repository);
+    C --> |forwards| D(Infrastructure Repository/Database);
     D --> |returns| C;
     C --> |returns| B;
     B --> |returns| A;
