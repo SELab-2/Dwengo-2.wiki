@@ -75,3 +75,13 @@ but were useful during development.
 
 At the root level,
 you'll also find **high-level project files**, including **Docker** and **Docker Compose** configurations.
+
+## Issues
+
+If you find a problem of which you are convinced it is caused by our application,
+make sure to post an issue and assign the [relevant persons in our team](https://github.com/SELab-2/Dwengo-2/wiki#meet-the-team).
+Be sure to specify:
+
+- the branch you're working on
+- your OS/whether you are working inside the containers
+- screenshot or error stack trace
