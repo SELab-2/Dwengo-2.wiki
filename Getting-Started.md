@@ -26,6 +26,8 @@ If you prefer to run the project locally, you will need:
     docker compose up
     ```
     This will build and start the application's containers.
+    The backend server will run on port **3000**, locally forwarded to **3001**;
+    The frontend server will run on port **4200**, locally forwarded to **4201**.
 
 3. To **stop the services**, use:
     ```bash
