@@ -42,8 +42,8 @@ sequenceDiagram
     C->>S: Send HTTP Request (e.g., GET /users/:id)
     S->>S: Match Route (e.g., /users/:id)
     S->>M: Apply Middleware (e.g., authMiddleware)
-    M-->>R: Successful middleware operations.
     M-->>S: Rejected requests.
+    M-->>R: Successful requests (potentially modified).
     R->>RC: Delegate to Resource (e.g., userRoutes)
     RC->>E: Extract Parameters (createZodParamsExtractor)
     E-->>RC: Return validated data or error
