@@ -29,29 +29,35 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant R as ./application/routes.ts (configureRoute)
-    participant MW as Middleware (./application/middleware/)
+    participant C as Client
+    participant S as Express Server (./app.ts)
+    participant M as Middleware (./application/middleware/)
+    participant R as Routes (./application/routes.ts)
     participant RC as Resource Controller (./application/resources/)
     participant CO as Controller (./application/controller.ts)
     participant E as Extractor (./application/extractors.ts)
     participant SV as Service (./config/services.ts)
-    participant H as Helpers (./application/helpersExpress.ts)
+    participant RE as Repository (./config/repositories.ts)
+    participant DB as Database (./infrastructure/)
 
-    R->>MW: Apply Middleware (e.g., authMiddleware)
-    MW-->>R: Proceed or reject with error
-    R->>RC: Match Resource Route (e.g., userRoutes)
-    RC->>CO: Call Controller.handle()
-    CO->>H: Convert Request (requestFromExpress)
-    H-->>CO: Return custom Request object
-    CO->>E: Extract Parameters (extractor)
+    C->>S: Send HTTP Request (e.g., GET /users/:id)
+    S->>M: Apply Middleware (e.g., authMiddleware)
+    M-->>S: Validate token, attach user ID or reject
+    S->>R: Match Route (e.g., /users/:id)
+    R->>RC: Delegate to Resource (e.g., userRoutes)
+    RC->>CO: Invoke Controller.handle()
+    CO->>E: Extract Parameters (createZodParamsExtractor)
     E-->>CO: Return validated data or error
-    CO->>SV: Execute Handler (e.g., getOne service)
+    CO->>SV: Execute Service (e.g., getOne)
+    SV->>RE: Fetch Data (e.g., findById)
+    RE->>DB: Query Database
+    DB-->>RE: Return entity data
+    RE-->>SV: Return entity
     SV-->>CO: Return result
-    CO->>H: Format Response (responseToExpress)
-    H-->>CO: Return formatted response
     CO-->>RC: Return Response
-    RC-->>R: Pass Response to Express
-    R-->>R: Send Response to Client
+    RC-->>R: Format Response (responseToExpress)
+    R-->>S: Send Response
+    S-->>C: Return HTTP Response (e.g., 200 OK)
 ```
 
 # Overview of CLEAN Architecture
