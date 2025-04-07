@@ -33,9 +33,9 @@ sequenceDiagram
     participant S as Backend.App
     participant M as App.Middleware
     participant R as Resource.Route
-    participant RC as Resource.Controller
-    participant E as Controller.Extractor
-    participant SV as Resource.Service
+    participant RC as Route.Controller
+    participant E as Route.Extractor
+    participant SV as Route.Service
     participant RE as Service.Repository
     participant DB as Repository.Datasource
 
