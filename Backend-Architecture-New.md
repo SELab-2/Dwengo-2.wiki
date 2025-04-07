@@ -52,9 +52,9 @@ sequenceDiagram
     RE->>DB: Query Database
     DB-->>RE: Return entity data
     RE-->>SV: Return entity
-    SV-->>RC: Return Response
-    RC-->>R: Format Response (responseToExpress)
-    R-->>S: Send Response
+    SV-->>RC: Return response or error.
+    RC-->>R: Format Response or handle error.
+    R-->>S: Send response or error.
     S-->>C: Return HTTP Response (e.g., 200 OK)
 ```
 
