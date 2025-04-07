@@ -40,11 +40,11 @@ sequenceDiagram
     participant DB as Repository.Datasource
 
     C->>S: Send HTTP Request (e.g., GET /users/:id)
+    S->>M: Match Route (e.g., /users/:id)
     S->>M: Apply Middleware (e.g., authMiddleware)
-    M-->>S: Validate token, attach user ID or reject
-    S->>R: Match Route (e.g., /users/:id)
+    M-->>R: Successful middleware operations.
+    M-->>S: Rejected requests.
     R->>RC: Delegate to Resource (e.g., userRoutes)
-    RC->>E: Invoke Controller.handle()
     RC->>E: Extract Parameters (createZodParamsExtractor)
     E-->>RC: Return validated data or error
     RC->>SV: Execute Service (e.g., getOne)
