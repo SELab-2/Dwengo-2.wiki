@@ -244,23 +244,7 @@ Defines entity-specific routing, connecting endpoints to controllers and service
 
 Each resource file sets up routes, extractors, and a controller for an entity type.
 
-### `./application/resources/authenticationResource.ts`
-
-#### Purpose
-
-Configures authentication endpoints (`/login`, `/register`), handling user access flows.
-
-#### Key Components
-
-Includes an `AuthenticationController` and routes with login/password middleware.
-
-```typescript
-function authenticationRoutes(/*app, controller, middleware*/) {
-  /*Set up login and register routes with appropriate handlers*/
-}
-```
-
-### `./application/resources/userResource.ts` (Placeholder)
+### Example Resource: `./application/resources/userResource.ts`
 
 #### Purpose
 
@@ -286,7 +270,7 @@ Provides Zod schemas for request validation across entities, ensuring data integ
 
 Each file defines schemas for entity operations (e.g., create, update).
 
-### `./application/schemas/userSchemas.ts`
+### Example Schema: `./application/schemas/userSchemas.ts`
 
 #### Purpose
 
@@ -297,7 +281,10 @@ Validates user-related request data for operations like creation and retrieval.
 Includes schemas like `createUserSchema` and `getUserSchema` with type enforcement.
 
 ```typescript
-const createUserSchema = /*Zod schema for user creation*/;
+export const createUserSchema = z.object({
+    email: z.string().email(),
+    /*Other fields*/
+});
 ```
 
 ## `./application/middleware`
