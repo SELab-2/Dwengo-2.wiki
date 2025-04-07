@@ -30,15 +30,15 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant C as Client
-    participant S as Express Server (./app.ts)
-    participant M as Middleware (./application/middleware/)
-    participant R as Routes (./application/routes.ts)
-    participant RC as Resource Controller (./application/resources/)
-    participant CO as Controller (./application/controller.ts)
-    participant E as Extractor (./application/extractors.ts)
-    participant SV as Service (./config/services.ts)
-    participant RE as Repository (./config/repositories.ts)
-    participant DB as Database (./infrastructure/)
+    participant S as Express Server (App)
+    participant M as Middleware (App.Middleware)
+    participant R as Routes (Resource.Route)
+    participant RC as Resource Controller (Resource.Controller)
+    participant CO as Controller (Controller.Handle)
+    participant E as Extractor (Controller.Extractor)
+    participant SV as Service (Resource.Service)
+    participant RE as Repository (Service.Repository)
+    participant DB as Database (Repository.Datasource)
 
     C->>S: Send HTTP Request (e.g., GET /users/:id)
     S->>M: Apply Middleware (e.g., authMiddleware)
