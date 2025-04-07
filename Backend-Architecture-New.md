@@ -27,7 +27,7 @@ sequenceDiagram
     A->>A: Set up SIGINT handler for shutdown
 ```
 
-```
+```mermaid
 sequenceDiagram
     participant R as ./application/routes.ts (configureRoute)
     participant MW as Middleware (./application/middleware/)
