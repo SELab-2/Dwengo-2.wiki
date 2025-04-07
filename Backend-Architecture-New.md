@@ -40,7 +40,7 @@ sequenceDiagram
     participant DB as Repository.Datasource
 
     C->>S: Send HTTP Request (e.g., GET /users/:id)
-    S->>M: Match Route (e.g., /users/:id)
+    S->>S: Match Route (e.g., /users/:id)
     S->>M: Apply Middleware (e.g., authMiddleware)
     M-->>R: Successful middleware operations.
     M-->>S: Rejected requests.
