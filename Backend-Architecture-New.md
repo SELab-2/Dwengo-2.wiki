@@ -136,7 +136,7 @@ This file manages authentication using JWT and bcrypt, providing token-based acc
 
 ```mermaid
 sequenceDiagram
-    participant C as Client
+    participant C as Middleware
     participant A as AuthenticationManager
     participant G as GetUser Service (./core/services/user)
     participant B as bcrypt
