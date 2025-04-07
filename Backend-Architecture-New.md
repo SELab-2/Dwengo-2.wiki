@@ -27,6 +27,27 @@ sequenceDiagram
     A->>A: Set up SIGINT handler for shutdown
 ```
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Express Server (./app.ts)
+    participant M as Middleware (./application/middleware/)
+    participant R as Routes (./application/routes.ts)
+    participant RC as Resource Controller (./application/resources/)
+    participant CO as Controller (./application/controller.ts)
+    participant E as Extractor (./application/extractors.ts)
+    participant SV as Service (./config/services.ts)
+    participant RE as Repository (./config/repositories.ts)
+    participant DB as Database (./infrastructure/)
+
+    C->>S: Send HTTP Request (e.g., GET /users/:id)
+    S->>M: Apply Middleware (e.g., authMiddleware)
+    M-->>S: Validate token, attach user ID or reject
+    S->>R: Match Route (e.g., /users/:id)
+    R->>RC: Delegate to Resource (e.g., userRoutes)
+    RC->>CO: Invoke Controller.handle
+```
+
 # Overview of CLEAN Architecture
 
 ## Purpose and Scope
