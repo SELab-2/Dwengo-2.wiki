@@ -30,31 +30,29 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant C as Client
-    participant S as Express Server (App)
-    participant M as Middleware (App.Middleware)
-    participant R as Routes (Resource.Route)
-    participant RC as Resource Controller (Resource.Controller)
-    participant CO as Controller (Controller.Handle)
-    participant E as Extractor (Controller.Extractor)
-    participant SV as Service (Resource.Service)
-    participant RE as Repository (Service.Repository)
-    participant DB as Database (Repository.Datasource)
+    participant S as Backend.App
+    participant M as App.Middleware
+    participant R as Resource.Route
+    participant RC as Resource.Controller
+    participant E as Controller.Extractor
+    participant SV as Resource.Service
+    participant RE as Service.Repository
+    participant DB as Repository.Datasource
 
     C->>S: Send HTTP Request (e.g., GET /users/:id)
     S->>M: Apply Middleware (e.g., authMiddleware)
     M-->>S: Validate token, attach user ID or reject
     S->>R: Match Route (e.g., /users/:id)
     R->>RC: Delegate to Resource (e.g., userRoutes)
-    RC->>CO: Invoke Controller.handle()
-    CO->>E: Extract Parameters (createZodParamsExtractor)
-    E-->>CO: Return validated data or error
-    CO->>SV: Execute Service (e.g., getOne)
+    RC->>E: Invoke Controller.handle()
+    RC->>E: Extract Parameters (createZodParamsExtractor)
+    E-->>RC: Return validated data or error
+    RC->>SV: Execute Service (e.g., getOne)
     SV->>RE: Fetch Data (e.g., findById)
     RE->>DB: Query Database
     DB-->>RE: Return entity data
     RE-->>SV: Return entity
-    SV-->>CO: Return result
-    CO-->>RC: Return Response
+    SV-->>RC: Return Response
     RC-->>R: Format Response (responseToExpress)
     R-->>S: Send Response
     S-->>C: Return HTTP Response (e.g., 200 OK)
