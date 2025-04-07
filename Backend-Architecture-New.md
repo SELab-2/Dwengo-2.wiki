@@ -134,6 +134,56 @@ file app.ts(/*environment config, setup utilities*/) {
 
 This file manages authentication using JWT and bcrypt, providing token-based access control and secure credential handling.
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as AuthenticationManager
+    participant G as GetUser Service (./core/services/user)
+    participant B as bcrypt
+    participant J as jwt
+
+    alt Login with Email/Password
+        C->>A: authenticate(email, password)
+        A->>G: execute({email, userType})
+        G-->>A: Return User or error
+        A->>B: compare(password, user.passwordHash)
+        B-->>A: True/False
+        alt Valid Credentials
+            A->>J: sign({id, userType}, secretKey, expiresIn)
+            J-->>A: Return accessToken
+            A->>J: sign({id, userType, jti}, refreshSecretKey, refreshExpiresIn)
+            J-->>A: Return refreshToken
+            A-->>C: Return {accessToken, refreshToken}
+        else Invalid Credentials
+            A-->>C: Return null
+        end
+    else Refresh Token
+        C->>A: authenticate("", "", refreshToken)
+        A->>A: refreshAccessToken(refreshToken)
+        A->>J: verify(refreshToken, refreshSecretKey)
+        J-->>A: Return decoded payload or error
+        alt Valid Refresh Token
+            A->>A: Check usedRefreshTokens
+            A->>J: decode(refreshToken)
+            J-->>A: Return payload with exp
+            A->>A: Schedule cleanup (setTimeout)
+            A->>J: sign({id, userType}, secretKey, expiresIn)
+            J-->>A: Return new accessToken
+            A->>J: sign({id, userType, jti}, refreshSecretKey, refreshExpiresIn)
+            J-->>A: Return new refreshToken
+            A-->>C: Return {accessToken, refreshToken}
+        else Invalid/Used Token
+            A-->>C: Return null
+        end
+    end
+
+    Note right of A: verifyToken used separately<br/>by middleware for validation
+    C->>A: verifyToken(accessToken)
+    A->>J: verify(accessToken, secretKey)
+    J-->>A: Return payload or null
+    A-->>C: Return AuthenticationTokenPayload or null
+```
+
 ### Key Components
 
 The `AuthenticationManager` class handles token generation, verification, and refresh, with a singleton pattern for consistency.
