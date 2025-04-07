@@ -1,3 +1,32 @@
+# Project Flow
+
+```mermaid
+sequenceDiagram
+    participant A as ./app.ts
+    participant D as dotenv
+    participant L as ./config/logger.ts
+    participant M as ./config/setupMiddleware.ts
+    participant R as ./config/setupRoutes.ts
+    participant E as ./config/setupServer.ts
+    participant S as Express Server
+
+    A->>D: Load environment variables (dotenv.config())
+    A->>L: Initialize logging (setupLogger())
+    L-->>A: Return logger instances
+    A->>A: Create Express app instance
+    A->>M: Configure default middleware (setupDefaultMiddleware(app))
+    M-->>A: App with middleware applied
+    A->>R: Register routes (setupRoutes(app))
+    R-->>A: App with routes configured
+    A->>M: Add error middleware (setupErrorMiddleware(app))
+    M-->>A: App with error handling
+    A->>E: Start server (setupServer(app))
+    E->>S: Listen on port (e.g., 3000)
+    S-->>E: Server instance
+    E-->>A: Return server instance
+    A->>A: Set up SIGINT handler for shutdown
+```
+
 # Overview of CLEAN Architecture
 
 ## Purpose and Scope
