@@ -351,10 +351,10 @@ Enforces authentication by verifying JWT tokens for protected routes.
 
 #### Key Components
 
-Checks `Authorization` header, sets `authenticatedUserId` on success.
+Checks `Authorization` header, sets `authenticatedUserId` on success using the `AuthManager`.
 
 ```typescript
-function authMiddleware(/*auth service*/) {
+function authMiddleware(/*auth manager*/) {
   /*Verify token, attach user ID, or reject request*/
 }
 ```
