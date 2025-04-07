@@ -244,13 +244,13 @@ Defines entity-specific routing, connecting endpoints to controllers and service
 
 Each resource file sets up routes, extractors, and a controller for an entity type.
 
-## `./application/resources/authenticationResource.ts`
+### `./application/resources/authenticationResource.ts`
 
-### Purpose
+#### Purpose
 
 Configures authentication endpoints (`/login`, `/register`), handling user access flows.
 
-### Key Components
+#### Key Components
 
 Includes an `AuthenticationController` and routes with login/password middleware.
 
@@ -260,13 +260,13 @@ function authenticationRoutes(/*app, controller, middleware*/) {
 }
 ```
 
-## `./application/resources/userResource.ts` (Placeholder)
+### `./application/resources/userResource.ts` (Placeholder)
 
-### Purpose
+#### Purpose
 
 Intended to define user-related endpoints; awaiting correct content due to prior mismatch.
 
-### Key Components
+#### Key Components
 
 Would include a `UserController` and routes for user CRUD operations.
 
@@ -286,13 +286,13 @@ Provides Zod schemas for request validation across entities, ensuring data integ
 
 Each file defines schemas for entity operations (e.g., create, update).
 
-## `./application/schemas/userSchemas.ts`
+### `./application/schemas/userSchemas.ts`
 
-### Purpose
+#### Purpose
 
 Validates user-related request data for operations like creation and retrieval.
 
-### Key Components
+#### Key Components
 
 Includes schemas like `createUserSchema` and `getUserSchema` with type enforcement.
 
@@ -306,13 +306,13 @@ const createUserSchema = /*Zod schema for user creation*/;
 
 Contains middleware for preprocessing requests, enhancing security and functionality.
 
-## `./application/middleware/authenticationMiddleware.ts`
+### `./application/middleware/authenticationMiddleware.ts`
 
-### Purpose
+#### Purpose
 
 Enforces authentication by verifying JWT tokens for protected routes.
 
-### Key Components
+#### Key Components
 
 Checks `Authorization` header, sets `authenticatedUserId` on success.
 
@@ -322,13 +322,13 @@ function authMiddleware(/*auth service*/) {
 }
 ```
 
-## `./application/middleware/loginMiddleware.ts`
+### `./application/middleware/loginMiddleware.ts`
 
-### Purpose
+#### Purpose
 
 Handles login requests, authenticating users and returning tokens.
 
-### Key Components
+#### Key Components
 
 Uses `AuthenticationManager` to verify credentials, responds with tokens.
 
@@ -338,13 +338,13 @@ function loginMiddleware(/*auth manager*/) {
 }
 ```
 
-## `./application/middleware/passwordMiddleware.ts`
+### `./application/middleware/passwordMiddleware.ts`
 
-### Purpose
+#### Purpose
 
 Hashes passwords for registration, ensuring secure storage.
 
-### Key Components
+#### Key Components
 
 Converts `password` to `passwordHash` using bcrypt.
 
