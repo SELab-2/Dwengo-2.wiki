@@ -36,6 +36,8 @@ graph TD
     A --> E[infrastructure/]
     B -->|Handles| F[HTTP Requests]
     C -->|Configures| B
+    C -->|Configures| D
+    C -->|Configures| E
     D -->|Defines| G[Business Logic]
     E -->|Implements| H[Data Access]
 ```
