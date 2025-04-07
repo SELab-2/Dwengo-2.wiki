@@ -44,7 +44,7 @@ sequenceDiagram
     S->>M: Apply Middleware (e.g., authMiddleware)
     M-->>S: Rejected requests.
     M-->>R: Successful requests (potentially modified).
-    R->>RC: Delegate to Routes (e.g., userRoutes)
+    R->>RC: Delegate to Route (e.g., userRoutes)
     RC->>E: Extract Parameters (createZodParamsExtractor)
     E-->>RC: Return validated data or error
     RC->>SV: Execute Service (e.g., getOne)
