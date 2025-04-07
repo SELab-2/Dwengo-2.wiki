@@ -27,6 +27,33 @@ sequenceDiagram
     A->>A: Set up SIGINT handler for shutdown
 ```
 
+```
+sequenceDiagram
+    participant R as ./application/routes.ts (configureRoute)
+    participant MW as Middleware (./application/middleware/)
+    participant RC as Resource Controller (./application/resources/)
+    participant CO as Controller (./application/controller.ts)
+    participant E as Extractor (./application/extractors.ts)
+    participant SV as Service (./config/services.ts)
+    participant H as Helpers (./application/helpersExpress.ts)
+
+    R->>MW: Apply Middleware (e.g., authMiddleware)
+    MW-->>R: Proceed or reject with error
+    R->>RC: Match Resource Route (e.g., userRoutes)
+    RC->>CO: Call Controller.handle()
+    CO->>H: Convert Request (requestFromExpress)
+    H-->>CO: Return custom Request object
+    CO->>E: Extract Parameters (extractor)
+    E-->>CO: Return validated data or error
+    CO->>SV: Execute Handler (e.g., getOne service)
+    SV-->>CO: Return result
+    CO->>H: Format Response (responseToExpress)
+    H-->>CO: Return formatted response
+    CO-->>RC: Return Response
+    RC-->>R: Pass Response to Express
+    R-->>R: Send Response to Client
+```
+
 # Overview of CLEAN Architecture
 
 ## Purpose and Scope
