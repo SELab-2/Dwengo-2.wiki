@@ -123,7 +123,7 @@ The `./app.ts` file initializes the Express application, acting as the top-level
 It integrates `dotenv` for configuration, `express` for the server, and custom setup functions from `./config`. A signal handler ensures graceful termination.
 
 ```typescript
-function setupApp(/*environment config, setup utilities*/) {
+file app.ts(/*environment config, setup utilities*/) {
   /*Initialize Express, configure logger, middleware, routes, start server, handle shutdown*/
 }
 ```
