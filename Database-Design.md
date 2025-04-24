@@ -50,3 +50,41 @@ Repositories <-> Data sources <-> Database
 ```
 
 The repositories use the datasources and the data sources manipulate the database.
+Here is an example.
+```js
+export class ClassRepositoryTypeORM extends IClassRepository {
+    //...
+    public async create(newClass: Class): Promise<Class> {
+        return await this.datasourceClass.createClass(newClass);
+    }
+    //...
+}
+```
+When the create method in the class repository is called,
+this method calls the `createClass` method of the class data source:
+```js
+
+export class DatasourceClassTypeORM extends DatasourceTypeORM {
+    //...
+    public async createClass(newClass: Class): Promise<Class> {
+        const datasource = await DatasourceTypeORM.datasourcePromise;
+
+        let classModel: ClassTypeORM = await datasource.getRepository(ClassTypeORM).create({
+            name: newClass.name,
+            description: newClass.description,
+            targetAudience: newClass.targetAudience,
+        });
+
+        classModel = await datasource.getRepository(ClassTypeORM).save(classModel);
+
+        const teacherOfClass = new TeacherOfClassTypeORM();
+        teacherOfClass.teacher = { id: newClass.teacherId } as TeacherTypeORM;
+        teacherOfClass.class = { id: classModel.id } as ClassTypeORM;
+        await datasource.getRepository(TeacherOfClassTypeORM).save(teacherOfClass);
+
+        return classModel.toClassEntity(newClass.teacherId);
+    }
+    //...
+}
+```
+The `createClass` method of the class datasource is a query in the database.
