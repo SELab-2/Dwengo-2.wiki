@@ -38,6 +38,57 @@ export class AssignmentTypeORM {
 
 ## Migrations and Seeding
 
+the `DatasourceConnectionSettings` keeps connection info like port, username, password, ...
+The entities (tables we want in our database) are also included in the `DatasourceConnectionSettings`
+```js
+export class DatasourceTypeORMConnectionSettingsFactory {
+
+    public static createDatasourceTypeORMConnectionSettings(
+        type: string,
+        port: number,
+        username: string,
+        password: string,
+        database: string,
+        synchronize: boolean = false,
+        logging: boolean = false,
+        host: string = "database",
+        dropschema: boolean = false,
+
+        entities: any[] = [
+            UserTypeORM,
+            StudentTypeORM,
+            TeacherTypeORM,
+            JoinCodeTypeORM,
+            JoinRequestTypeORM,
+            ClassTypeORM,
+            TeacherOfClassTypeORM,
+            StudentOfClassTypeORM,
+            GroupTypeORM,
+            StudentOfGroupTypeORM,
+            AssignmentTypeORM,
+            QuestionThreadTypeORM,
+            MessageTypeORM,
+        ],
+    ): DatasourceTypeORMConnectionSettings {
+        return new DatasourceTypeORMConnectionSettings(
+            type,
+            host,
+            port,
+            username,
+            password,
+            database,
+            synchronize,
+            logging,
+            dropschema,
+            entities,
+        );
+    }
+}
+```
+The entities that are present in the data source connection settings, are created in the database.
+
+The same `DatasourceConnectionSettings` are also used to query on the database.
+
 <!-- TODO: explain how the database schema is managed and populated -->
 
 ## Repository Pattern
