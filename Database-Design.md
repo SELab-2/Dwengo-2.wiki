@@ -42,4 +42,11 @@ export class AssignmentTypeORM {
 
 ## Repository Pattern
 
-<!-- TODO: explain how data access is abstracted -->
+The database is the lowest layer in our backend. We use multiple layers that are stacked on top of each other to manipulate the database.
+This is the repository pattern we use:
+
+```
+Repositories <-> Data sources <-> Database
+```
+
+The repositories use the datasources and the data sources manipulate the database.
