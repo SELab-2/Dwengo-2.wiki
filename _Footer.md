@@ -1,1 +1,0 @@
-(*) The reason for this is because the e2e tests are ran inside of the frontend container. The backend URL is thus not http://localhost:3000 but http://dwengo-2-backend-1:3000. We fix this by having an environment file for the e2e tests: `/frontend/src/environments/environment.e2e.ts` which gets installed by the server on port 4202.
