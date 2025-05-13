@@ -6,9 +6,9 @@ The end-to-end test framework is [Nightwatch](https://nightwatchjs.org/) where y
 ## Running the tests
 To run the tests you do the following:
 1. Start your docker containers: `docker compose up`.
-2. Inside the frontend container you run the following: `ng serve --configuration=e2e --port=4202`. **This needs to be done only once** after starting up the containers in the case that you want to run the tests. (*)
-3. Run `ng e2e:chrome` or `ng e2e:firefox` inside the frontend container to run the tests in the specified browser.
-4. Before running the tests again make sure the database is cleared again. **You must do this each time outside of the containers before running the tests again**: `docker exec dwengo-2-backend-1 npm run db:clear` (**).
+2. Run `bash scripts/e2e.sh` from the project's root directory.
+
+The script sets up a server for the frontend with a configuration so that the end-to-end tests work. I.e.: `ng serve --configuration=e2e --port=4202` (*). It runs the tests and after each test in a certain browser it clears the database so that there is no interference with the tests in another browser: `docker exec dwengo-2-backend-1 npm run db:clear` (**)
 
 ## Writing tests
 You can write new tests by creating files in `/frontend/tests/e2e/`. The tests must follow the [BDD-syntax](https://nightwatchjs.org/guide/writing-tests/test-syntax-bdd.html). Also see the [Nightwatch API](https://nightwatchjs.org/api/).
