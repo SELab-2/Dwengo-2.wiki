@@ -37,7 +37,7 @@ If you prefer to run the project locally, you will need:
 4. If you encounter dependency issues, try **rebuilding the application**:
     ```bash
     docker compose down
-    docker system prune -f -a
+    docker system prune -f -a # add `--volumes` to remove existing databases
     docker compose up
     ```
     This removes the old containers and images before starting fresh.
