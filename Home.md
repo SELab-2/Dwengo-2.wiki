@@ -16,11 +16,11 @@ The following team members have contributed to this project:
 | **Bram Comyn**           | Technical Lead & Front-end specialist             |
 | **Thomas Dejaeghere**    | Project Lead & Back-end support                   |
 | **Lennert De Rouck**     | Secretary & Front-end support                     |
-| **Brent Janssens**       | Database Specialist                               |
-| **Maarten Lambrecht**    | Systems Administrator                             |
-| **Briek Rombaut**        | Customer Relationships Officer & Database support |
-| **Robbe Van de Keere**   | Back-end Support                                  |
-| **Adrien van Lancker**   | Back-end & API Specialist                         |
+| **Brent Janssens**       | Database & Front-end Support                      |
+| **Maarten Lambrecht**    | Systems Administrator & Full Stack                |
+| **Briek Rombaut**        | Customer Relationships Officer & Database Lead    |
+| **Robbe Van de Keere**   | Back-end/Front-end Support                        |
+| **Adrien van Lancker**   | Back-end, API Specialist & Bug Hunter             |
 
 These roles have been assigned during our **Kick-Off event on February 14, 2025**.
 While they provided a general structure for responsibility,
