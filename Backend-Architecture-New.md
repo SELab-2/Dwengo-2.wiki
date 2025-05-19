@@ -170,7 +170,7 @@ sequenceDiagram
 - **Controllers** (`./application/controller.ts`): Abstract base class for RESTful operations, standardizing CRUD handling with service integration.
 - **Routes** (`./application/routes.ts` and `./application/resources`): Map HTTP methods to controllers, applying middleware like authentication.
 - **Extractors** (`./application/extractors.ts`): Use Zod to validate request data, ensuring integrity before processing.
-- **Schemas** (`./application/schemas`): Define Zod schemas for entity-specific validation (e.g., createUserSchema for user creation).
+- **Schemas** (`./application/schemas`): Define Zod schemas for entity-specific validation (e.g., `createUserSchema` for user creation).
 - **Middleware** (`./application/middleware`): Includes authentication, login, and password hashing middleware to preprocess requests.
 - **Utilities** (`./application/helpersExpress.ts` and `./application/types.ts`): Standardize response/error handling and define types for consistency.
 
@@ -192,7 +192,7 @@ The **Core Layer** (`./core`) is the heart of the backend, encapsulating busines
 
 - **Services**: Located in `./core/services`, services implement use cases, orchestrating business logic by interacting with entities and repositories. Each service (e.g., `CreateUserService`) handles a specific operation, such as creating or updating an entity, by applying domain rules and delegating data persistence to repositories. Services are framework-agnostic, focusing on "what" needs to happen, not "how" data is stored.
 
-- **Repositories**: Defined in `./core/repositories`, repositories provide interfaces for data operations (e.g., `save`, `findById`) without implementation details. These interfaces act as contracts, allowing the core layer to interact with data sources abstractly. This abstraction enables swapping storage backends (e.g., from PostgreSQL to MongoDB) without altering business logic.
+- **Repositories**: Defined in `./core/repositories`, repositories provide interfaces for data operations (e.g., `create`, `findById`) without implementation details. These interfaces act as contracts, allowing the core layer to interact with data sources abstractly. This abstraction enables swapping storage backends (e.g., from PostgreSQL to MongoDB) without altering business logic.
 
 The core layer ensures that business rules are centralized and reusable, making the system adaptable to technological changes. It interacts with the application layer (via services called by controllers) and the infrastructure layer (via repositories), maintaining a clear separation of concerns.
 
