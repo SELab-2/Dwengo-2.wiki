@@ -184,7 +184,53 @@ The ./config directory centralizes setup, ensuring clean dependency injection. K
 - Routes Setup (./config/setupRoutes.ts): Registers API routes.
 - Controllers, Middleware, Repositories, Services (./config/controller.ts, etc.): Instantiate components, linking layers.
 
-## Core and Infrastructure Layers
+## Core Layer
 
-- Core Layer (./core): Houses entities and services, encapsulating business logic. Services implement use cases (e.g., getOne for fetching a user), interacting with repositories.
-- Infrastructure Layer (./infrastructure): Implements data access via TypeORM repositories, connecting to the database.
+The **Core Layer** (`./core`) is the heart of the backend, encapsulating business logic and domain rules to ensure they remain independent of frameworks and external systems. This layer defines the application's essence, focusing on what the system does rather than how it interacts with the outside world.
+
+- **Entities**: Stored in `./core/entities`, entities represent core business models (e.g., User, Assignment) with properties and domain-specific logic. They include validation rules (e.g., email format checks) to enforce business constraints, ensuring data integrity without relying on external tools. Entities are the most abstract and stable part of the system, unaffected by changes in databases or frameworks.
+
+- **Services**: Located in `./core/services`, services implement use cases, orchestrating business logic by interacting with entities and repositories. Each service (e.g., `CreateUserService`) handles a specific operation, such as creating or updating an entity, by applying domain rules and delegating data persistence to repositories. Services are framework-agnostic, focusing on "what" needs to happen, not "how" data is stored.
+
+- **Repositories**: Defined in `./core/repositories`, repositories provide interfaces for data operations (e.g., `save`, `findById`) without implementation details. These interfaces act as contracts, allowing the core layer to interact with data sources abstractly. This abstraction enables swapping storage backends (e.g., from PostgreSQL to MongoDB) without altering business logic.
+
+The core layer ensures that business rules are centralized and reusable, making the system adaptable to technological changes. It interacts with the application layer (via services called by controllers) and the infrastructure layer (via repositories), maintaining a clear separation of concerns.
+
+## Infrastructure Layer
+
+The **Infrastructure Layer** (`./infrastructure`) handles interactions with external systems, such as databases, implementing the data persistence logic defined by the core layer’s repository interfaces. It bridges the abstract business logic with concrete technical implementations, ensuring flexibility and isolation.
+
+- **Data Models**: Found in `./infrastructure/database/data_models`, data models define how entities are stored in the database using TypeORM. Each model (e.g., `UserDataModel`) maps entity properties to database columns, including constraints like unique fields. Static factory methods ensure consistent creation, adapting entities to database-specific formats without altering core logic.
+
+- **Data Sources**: Located in `./infrastructure/database/data_sources`, data sources implement database-specific communication. They provide methods (e.g., `createUser`) that execute queries using TypeORM, abstracting low-level database operations. This allows the infrastructure layer to support multiple data sources (e.g., different databases) while adhering to repository contracts.
+
+- **Repository Implementations**: Housed in `./infrastructure/repositories`, these implementations realize the core layer’s repository interfaces. They use data sources to perform operations like saving or retrieving entities, translating between domain entities and database records. This setup ensures that database changes (e.g., switching ORMs) require minimal core layer adjustments.
+
+The infrastructure layer depends on the core layer, implementing its interfaces while shielding business logic from technical details. It connects to the core layer via repositories and is configured by the `./config` layer, which injects dependencies like database connections.
+
+## Interaction Flow
+
+The core and infrastructure layers collaborate seamlessly with the application layer, as shown in the request flow:
+
+```mermaid
+flowchart TD
+    A[Application: Controller] -->|Calls| B[Core: Service]
+    B -->|Uses| C[Core: Entity]
+    B -->|Delegates| D[Core: Repository Interface]
+    D -->|Implemented by| E[Infrastructure: Repository]
+    E -->|Queries| F[Infrastructure: Data Source]
+    F -->|Maps to| G[Infrastructure: Data Model]
+    G -->|Stores in| H[Database]
+    H -->|Returns| G
+    G -->|Returns| F
+    F -->|Returns| E
+    E -->|Returns| D
+    D -->|Returns| B
+    B -->|Returns| A
+```
+
+This flow ensures that business logic (core) remains isolated from data access (infrastructure), with controllers orchestrating the process. The core layer defines "what" to do, while the infrastructure layer handles "how" to do it, maintaining CLEAN architecture’s principles of independence and scalability.
+
+## Summary
+
+The **Core Layer** defines the backend’s business logic through entities, services, and repository interfaces, ensuring domain rules are abstract and reusable. The **Infrastructure Layer** implements data persistence, using TypeORM-based data models, data sources, and repository implementations to connect to external systems. Together, they enable a flexible, maintainable system where business logic is shielded from technical changes, supporting the Dwengo-2 backend’s educational goals.
