@@ -215,7 +215,6 @@ The core and infrastructure layers collaborate seamlessly with the application l
 ```mermaid
 flowchart TD
     A[Application: Controller] -->|Calls| B[Core: Service]
-    B -->|Uses| C[Core: Entity]
     B -->|Delegates| D[Core: Repository Interface]
     D -->|Implemented by| E[Infrastructure: Repository]
     E -->|Queries| F[Infrastructure: Data Source]
@@ -227,10 +226,12 @@ flowchart TD
     E -->|Returns| D
     D -->|Returns| B
     B -->|Returns| A
+    B -->|Uses| C[Core: Entity]
+    D -->|Uses| C[Core: Entity]
+    E -->|Uses| C[Core: Entity]
+    F -->|Uses| C[Core: Entity]
+    G -->|Uses| C[Core: Entity]
 ```
 
 This flow ensures that business logic (core) remains isolated from data access (infrastructure), with controllers orchestrating the process. The core layer defines "what" to do, while the infrastructure layer handles "how" to do it, maintaining CLEAN architecture’s principles of independence and scalability.
 
-## Summary
-
-The **Core Layer** defines the backend’s business logic through entities, services, and repository interfaces, ensuring domain rules are abstract and reusable. The **Infrastructure Layer** implements data persistence, using TypeORM-based data models, data sources, and repository implementations to connect to external systems. Together, they enable a flexible, maintainable system where business logic is shielded from technical changes, supporting the Dwengo-2 backend’s educational goals.
