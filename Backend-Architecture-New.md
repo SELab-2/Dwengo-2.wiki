@@ -218,10 +218,8 @@ flowchart TD
     B -->|Delegates| D[Core: Repository Interface]
     D -->|Implemented by| E[Infrastructure: Repository]
     E -->|Queries| F[Infrastructure: Data Source]
-    F -->|Maps to| G[Infrastructure: Data Model]
-    G -->|Stores in| H[Database]
-    H -->|Returns| G
-    G -->|Returns| F
+    F -->|Interacts with| H[Database]
+    H -->|Returns| F
     F -->|Returns| E
     E -->|Returns| D
     D -->|Returns| B
@@ -230,7 +228,6 @@ flowchart TD
     D -->|Uses| C[Core: Entity]
     E -->|Uses| C[Core: Entity]
     F -->|Uses| C[Core: Entity]
-    G -->|Uses| C[Core: Entity]
 ```
 
 This flow ensures that business logic (core) remains isolated from data access (infrastructure), with controllers orchestrating the process. The core layer defines "what" to do, while the infrastructure layer handles "how" to do it, maintaining CLEAN architecture’s principles of independence and scalability.
