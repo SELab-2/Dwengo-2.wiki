@@ -21,12 +21,12 @@ The backend uses TypeScript for type safety, Express.js for HTTP handling, TypeO
 
 ## Project Structure
 
-The project is organized under ./src into three main layers:
+The project is organized under `./src` into three main layers:
 
-- Application Layer (./application): Handles HTTP requests, routing, authentication, and validation.
-- Core Layer (./core): Defines business logic through entities and services.
-- Infrastructure Layer (./infrastructure): Manages external integrations like databases.
-- Configuration Layer (./config): Wires the application with setup and dependency injection.
+- **Application Layer** (`./application`): Handles HTTP requests, routing, authentication, and validation.
+- **Core Layer** (`./core`): Defines business logic through entities and services.
+- **Infrastructure Layer** (`./infrastructure`): Manages external integrations like databases.
+- **Configuration Layer** (`./config`): Wires the application with setup and dependency injection.
 
 This structure aligns with CLEAN principles, isolating domain logic from external concerns:
 
@@ -82,7 +82,7 @@ sequenceDiagram
 
 ## Startup Process
 
-The ./app.ts file orchestrates application startup, loading environment variables, initializing logging, configuring middleware and routes, and starting the Express server. A signal handler ensures graceful shutdown. The flow is depicted below:
+The `./app.ts` file orchestrates application startup, loading environment variables, initializing logging, configuring middleware and routes, and starting the Express server. A signal handler ensures graceful shutdown. The flow is depicted below:
 
 ```mermaid
 sequenceDiagram
@@ -114,9 +114,9 @@ sequenceDiagram
 # Key Components
 ## Application Layer
 
-The ./application layer manages HTTP interactions, serving as the bridge between clients and business logic. Key components include:
+The `./application` layer manages HTTP interactions, serving as the bridge between clients and business logic. Key components include:
 
-- Authentication (./application/auth.ts): Uses JWT and bcrypt for token-based access control. The AuthenticationManager class handles login, token refresh, and verification, as shown in the authentication flow:
+- **Authentication** (`./application/auth.ts`): Uses JWT and bcrypt for token-based access control. The AuthenticationManager class handles login, token refresh, and verification, as shown in the authentication flow:
 
 ```mermaid
 sequenceDiagram
@@ -167,22 +167,22 @@ sequenceDiagram
     J-->>A: Return payload or null
     A-->>C: Return AuthenticationTokenPayload or null
 ```
-- Controllers (./application/controller.ts): Abstract base class for RESTful operations, standardizing CRUD handling with service integration.
-- Routes (./application/routes.ts and ./application/resources): Map HTTP methods to controllers, applying middleware like authentication.
-- Extractors (./application/extractors.ts): Use Zod to validate request data, ensuring integrity before processing.
-- Schemas (./application/schemas): Define Zod schemas for entity-specific validation (e.g., createUserSchema for user creation).
-- Middleware (./application/middleware): Includes authentication, login, and password hashing middleware to preprocess requests.
-- Utilities (./application/helpersExpress.ts and ./application/types.ts): Standardize response/error handling and define types for consistency.
+- **Controllers** (`./application/controller.ts`): Abstract base class for RESTful operations, standardizing CRUD handling with service integration.
+- **Routes** (`./application/routes.ts` and `./application/resources`): Map HTTP methods to controllers, applying middleware like authentication.
+- **Extractors** (`./application/extractors.ts`): Use Zod to validate request data, ensuring integrity before processing.
+- **Schemas** (`./application/schemas`): Define Zod schemas for entity-specific validation (e.g., createUserSchema for user creation).
+- **Middleware** (`./application/middleware`): Includes authentication, login, and password hashing middleware to preprocess requests.
+- **Utilities** (`./application/helpersExpress.ts` and `./application/types.ts`): Standardize response/error handling and define types for consistency.
 
 ## Configuration Layer
 
 The ./config directory centralizes setup, ensuring clean dependency injection. Key files include:
 
-- Logger (./config/logger.ts): Configures log4js for structured logging.
-- Server Setup (./config/setupServer.ts): Starts the Express server.
-- Middleware Setup (./config/setupMiddleware.ts): Applies core middleware (e.g., CORS, JSON parsing).
-- Routes Setup (./config/setupRoutes.ts): Registers API routes.
-- Controllers, Middleware, Repositories, Services (./config/controller.ts, etc.): Instantiate components, linking layers.
+- **Logger** (`./config/logger.ts`): Configures log4js for structured logging.
+- **Server Setup** (`./config/setupServer.ts`): Starts the Express server.
+- **Middleware Setup** (`./config/setupMiddleware.ts`): Applies core middleware (e.g., CORS, JSON parsing).
+- **Routes Setup** (`./config/setupRoutes.ts)`: Registers API routes.
+- **Controllers, Middleware, Repositories, Services** (`./config/controller.ts`, etc.): Instantiate components, linking layers.
 
 ## Core Layer
 
