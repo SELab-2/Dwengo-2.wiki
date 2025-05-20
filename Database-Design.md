@@ -109,7 +109,7 @@ export class ClassRepositoryTypeORM extends IClassRepository {
     //...
 }
 ```
-When the create method in the class repository is called,
+When the `create` method in the class repository is called,
 this method calls the `createClass` method of the class data source:
 ```js
 
@@ -118,20 +118,24 @@ export class DatasourceClassTypeORM extends DatasourceTypeORM {
     public async createClass(newClass: Class): Promise<Class> {
         const datasource = await DatasourceTypeORM.datasourcePromise;
 
+        const teacherModel: UserTypeORM | null = await datasource
+            .getRepository(UserTypeORM)
+            .findOne({ where: { id: newClass.teacherId, role: UserType.TEACHER } });
+
+        if (!teacherModel) {
+            throw new EntityNotFoundError(`Teacher with id ${newClass.teacherId} not found`);
+        }
+
         let classModel: ClassTypeORM = await datasource.getRepository(ClassTypeORM).create({
             name: newClass.name,
             description: newClass.description,
             targetAudience: newClass.targetAudience,
+            members: [teacherModel], // Adds the teacher to the class
         });
 
         classModel = await datasource.getRepository(ClassTypeORM).save(classModel);
 
-        const teacherOfClass = new TeacherOfClassTypeORM();
-        teacherOfClass.teacher = { id: newClass.teacherId } as TeacherTypeORM;
-        teacherOfClass.class = { id: classModel.id } as ClassTypeORM;
-        await datasource.getRepository(TeacherOfClassTypeORM).save(teacherOfClass);
-
-        return classModel.toClassEntity(newClass.teacherId);
+        return classModel.toClassEntity();
     }
     //...
 }
