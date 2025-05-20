@@ -42,7 +42,6 @@ the `DatasourceConnectionSettings` keeps connection info like port, username, pa
 The entities (tables we want in our database) are also included in the `DatasourceConnectionSettings`
 ```js
 export class DatasourceTypeORMConnectionSettingsFactory {
-
     public static createDatasourceTypeORMConnectionSettings(
         type: string,
         port: number,
@@ -53,21 +52,19 @@ export class DatasourceTypeORMConnectionSettingsFactory {
         logging: boolean = false,
         host: string = "database",
         dropschema: boolean = false,
+        poolSize: number = 15,
 
         entities: any[] = [
             UserTypeORM,
-            StudentTypeORM,
-            TeacherTypeORM,
             JoinCodeTypeORM,
             JoinRequestTypeORM,
             ClassTypeORM,
-            TeacherOfClassTypeORM,
-            StudentOfClassTypeORM,
             GroupTypeORM,
-            StudentOfGroupTypeORM,
             AssignmentTypeORM,
             QuestionThreadTypeORM,
             MessageTypeORM,
+            SubmissionTypeORM,
+            TaskTypeORM,
         ],
     ): DatasourceTypeORMConnectionSettings {
         return new DatasourceTypeORMConnectionSettings(
@@ -80,6 +77,7 @@ export class DatasourceTypeORMConnectionSettingsFactory {
             synchronize,
             logging,
             dropschema,
+            poolSize,
             entities,
         );
     }
